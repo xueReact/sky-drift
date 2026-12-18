@@ -1,0 +1,26 @@
+{
+  "id": "lunar_tranquility",
+  "order": 3,
+  "display_name": "月面静海",
+  "english_name": "LUNAR TRANQUILITY",
+  "subtitle": "月尘、环形山、星河与蓝色地球",
+  "description": "离开轨道悬浮观景站，在静谧星海与微弱重力感中掠过环形山脉与古老月岩；在蔚蓝地球升起的余晖中，由星光保护环温柔接回月面静谧庭院。",
+  "scene": "res://scenes/worlds/lunar/lunar.tscn",
+  "preview_image": "res://assets/shared/previews/lunar_tranquility.png",
+  "theme": "lunar",
+  "route_profiles": ["near_view", "cloud_pass", "distant_tour"],
+  "weather_presets": ["starlight", "earthrise", "lunar_twilight"],
+  "weather_labels": {
+    "starlight": "深空星海",
+    "earthrise": "蔚蓝地出",
+    "lunar_twilight": "月面微光"
+  },
+  "flight_profile": "lunar_low_gravity_drift",
+  "reveal_event": "earthrise_horizon",
+  "reveal_caption": "地出时刻 · 蔚蓝星辉照亮环形山脊",
+  "capture_type": "starlight_protection_ring",
+  "capture_caption": "星光保护环已平稳回收 · 静赏月海星河",
+  "safety_required": true,
+  "audio_profile": "lunar_layers",
+  "asset_manifest": "ASSET_MANIFEST.csv"
+}

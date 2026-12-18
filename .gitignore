@@ -1,0 +1,7 @@
+.godot/
+assets/raw/
+tools/godot/
+tests/qa_output/video_frames/
+*.part
+*.log
+__pycache__/
