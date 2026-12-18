@@ -168,7 +168,11 @@ def build_cove_terrain():
         fort_plateau = 22.0 * math.exp(-((x + 86.0) ** 2 + (z + 108.0) ** 2) / (34.0 ** 2))
         east_headland = 26.0 * math.exp(-((x - 94.0) ** 2 + (z + 82.0) ** 2) / (40.0 ** 2))
         detail = fbm(x, z, 5, 0.015) * 6.5
-        return base_sea + rim + fort_plateau + east_headland + detail - 3.5
+        raw = base_sea + rim + fort_plateau + east_headland + detail - 3.5
+        # Smooth organic island falloff to -18m underwater near mesh boundary (zero square sand borders!)
+        edge_r = math.sqrt(x * x + z * z) / 215.0
+        island_mask = max(0.0, min(1.0, 1.0 - max(0.0, (edge_r - 0.68) / 0.28)))
+        return raw * island_mask - 18.0 * (1.0 - island_mask)
 
     create_heightfield_glb(
         "GlassCoveTerrain",

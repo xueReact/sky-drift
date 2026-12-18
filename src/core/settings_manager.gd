@@ -11,7 +11,7 @@ var data := {
 	"graphics_quality": QualityPreset.HIGH,
 	"resolution_index": 1, # 0: 1280x720, 1: 1600x900, 2: 1920x1080
 	"fullscreen": false,
-	"fps_cap": 60, # 0 = unlimited, 60, 120
+	"fps_cap": 0, # 0 = native monitor smoothness (60/144/240Hz silky smooth!)
 	"mouse_sensitivity": 0.22,
 	"comfort_mode": false,
 	"fixed_fov": false,

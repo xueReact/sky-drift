@@ -1,0 +1,18 @@
+{
+  "id": "sky_isles",
+  "order": 3,
+  "display_name": "浮空云岛",
+  "english_name": "FLOATING ISLES",
+  "subtitle": "悬瀑流云 · 软云回弹",
+  "scene": "res://scenes/worlds/sky_isles/sky_isles.tscn",
+  "preview_image": "res://assets/shared/previews/sky_isles.png",
+  "theme": "sky_isles",
+  "route_profiles": ["near_view", "cloud_pass", "distant_tour"],
+  "weather_presets": ["dawn", "clear", "twilight"],
+  "weather_labels": { "dawn": "晨曦", "clear": "碧空", "twilight": "晚霞" },
+  "flight_profile": "valley_glide_tour",
+  "reveal_event": "cloud_sea",
+  "capture_type": "cloud_bed_bounce",
+  "safety_required": true,
+  "audio_profile": "forest_layers"
+}

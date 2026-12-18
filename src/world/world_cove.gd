@@ -9,8 +9,10 @@ var _bob_time: float = 0.0
 
 func build_world_geometry() -> void:
 	theme_accent = Color(0.22, 0.88, 0.96)
-	deck_origin = Vector3(0.0, 74.0, 102.0)
-	_reveal_progress_t = 0.30
+	deck_origin = Vector3(0.0, 205.0, 62.0)
+	capture_surface_y = 0.0
+	capture_center_xz = Vector2(0.0, -78.0)
+	_reveal_progress_t = 0.28
 	safety.min_safe_y = -28.0
 	observation_pod.build(theme_accent, false)
 
@@ -73,42 +75,18 @@ func build_world_geometry() -> void:
 	for pos in [Vector3(-120, 96, -80), Vector3(130, 102, -95), Vector3(-35, 118, -210), Vector3(75, 112, -220)]:
 		spawn_cloud_puff(pos, Vector2(88.0, 42.0), cloud_col, cloud_sh, false)
 
-	# 9. Three Virtual Scale Flight Routes ending cleanly in the open turquoise Protected Water Portal at (0, -2.2, -80)
-	create_route_path("near_view", [
-		Vector3(0.0, 72.0, 94.0),
-		Vector3(-14.0, 50.0, 40.0),
-		Vector3(-22.0, 30.0, -14.0),
-		Vector3(-10.0, 16.0, -52.0),
-		Vector3(0.0, 6.0, -70.0),
-		Vector3(0.0, -2.2, -80.0),
-	])
-	create_route_path("cloud_pass", [
-		Vector3(0.0, 73.0, 94.0),
-		Vector3(12.0, 60.0, 46.0),
-		Vector3(-16.0, 44.0, -4.0),
-		Vector3(-24.0, 28.0, -46.0),
-		Vector3(-8.0, 13.0, -68.0),
-		Vector3(0.0, 4.2, -76.0),
-		Vector3(0.0, -2.2, -80.0),
-	])
-	create_route_path("distant_tour", [
-		Vector3(0.0, 74.0, 94.0),
-		Vector3(38.0, 70.0, 38.0),
-		Vector3(44.0, 56.0, -42.0),
-		Vector3(16.0, 42.0, -118.0),
-		Vector3(-24.0, 26.0, -108.0),
-		Vector3(-10.0, 12.0, -86.0),
-		Vector3(0.0, -2.2, -80.0),
-	])
+	# Thermal updrafts over the ship & fortress for extended paragliding
+	spawn_thermal_column(Vector3(36.0, 6.0, -68.0), 18.0, 175.0, 26.0, Color(0.22, 0.92, 1.0))
+	spawn_thermal_column(Vector3(-48.0, 14.0, -96.0), 18.0, 175.0, 26.0, Color(0.45, 0.95, 0.88))
 
 	# 10. Luminous Deceleration Protection Rings + Underwater Sanctuary Light
-	spawn_protection_ring(Vector3(-6.0, 13.0, -66.0), Vector3(0.0, 3.0, -78.0), 7.2, Color(0.20, 0.92, 1.0), Color(0.95, 0.92, 0.65))
-	spawn_protection_ring(Vector3(0.0, 4.2, -75.0), Vector3(0.0, -2.2, -80.0), 6.2, Color(0.18, 0.96, 0.88), Color(0.75, 1.0, 0.95))
-	var water_ring := spawn_protection_ring(Vector3(0.0, 0.55, -80.0), Vector3(0.0, -10.0, -80.0), 9.2, Color(0.15, 0.95, 1.0), Color(0.95, 0.98, 1.0))
+	spawn_protection_ring(Vector3(0.0, 108.0, -24.0), Vector3(0.0, 16.0, -76.0), 12.0, Color(0.20, 0.92, 1.0), Color(0.95, 0.92, 0.65))
+	spawn_protection_ring(Vector3(0.0, 32.0, -66.0), Vector3(0.0, -2.0, -78.0), 9.0, Color(0.18, 0.96, 0.88), Color(0.75, 1.0, 0.95))
+	var water_ring := spawn_protection_ring(Vector3(0.0, 0.55, -78.0), Vector3(0.0, -10.0, -78.0), 11.5, Color(0.15, 0.95, 1.0), Color(0.95, 0.98, 1.0))
 	water_ring.rotation_degrees = Vector3(90.0, 0.0, 0.0)
 
 	var uw_light := OmniLight3D.new()
-	uw_light.position = Vector3(0.0, -1.8, -82.0)
+	uw_light.position = Vector3(0.0, -1.8, -78.0)
 	uw_light.light_color = Color(0.28, 0.95, 1.0)
 	uw_light.light_energy = 4.2
 	uw_light.omni_range = 42.0
@@ -118,7 +96,7 @@ func _build_ocean() -> void:
 	_ocean_mesh = MeshInstance3D.new()
 	_ocean_mesh.name = "GlassCoveOcean"
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(900.0, 900.0)
+	plane.size = Vector2(4200.0, 4200.0)
 	plane.subdivide_width = 120
 	plane.subdivide_depth = 120
 	_ocean_mesh.mesh = plane
@@ -134,6 +112,7 @@ func _build_ocean() -> void:
 	add_child(_ocean_mesh)
 
 func _process(delta: float) -> void:
+	super._process(delta)
 	_bob_time += delta
 	if _ship_node and is_instance_valid(_ship_node):
 		_ship_node.position.y = 0.4 + sin(_bob_time * 1.1) * 0.28

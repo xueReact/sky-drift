@@ -12,8 +12,11 @@ var _t: float = 0.0
 
 func build_world_geometry() -> void:
 	theme_accent = Color(0.55, 0.78, 1.0)
-	deck_origin = Vector3(0.0, 108.0, 112.0)
-	_reveal_progress_t = 0.34
+	deck_origin = Vector3(0.0, 220.0, 72.0)
+	capture_surface_y = -6.0
+	capture_center_xz = Vector2(0.0, -165.0)
+	world_gravity_scale = 0.44 # Dreamlike low lunar gravity plunge!
+	_reveal_progress_t = 0.30
 	safety.min_safe_y = -45.0
 	observation_pod.build(theme_accent, true)
 
@@ -63,34 +66,10 @@ func build_world_geometry() -> void:
 	var sanctuary := Vector3(0.0, -7.5, -165.0)
 	_build_starlight_sanctuary(sanctuary)
 
-	# 5. Three Virtual Scale Flight Routes gliding weightlessly over crater rims into the Starlight Rings
-	create_route_path("near_view", [
-		Vector3(0.0, 106.0, 104.0),
-		Vector3(-18.0, 74.0, 34.0),
-		Vector3(-24.0, 44.0, -44.0),
-		Vector3(-12.0, 18.0, -118.0),
-		sanctuary + Vector3(0.0, 7.5, 0.0),
-	])
-	create_route_path("cloud_pass", [
-		Vector3(0.0, 107.0, 104.0),
-		Vector3(24.0, 82.0, 42.0),
-		Vector3(34.0, 56.0, -38.0),
-		Vector3(14.0, 28.0, -110.0),
-		Vector3(-4.0, 11.0, -146.0),
-		sanctuary + Vector3(0.0, 7.5, 0.0),
-	])
-	create_route_path("distant_tour", [
-		Vector3(0.0, 108.0, 104.0),
-		Vector3(-48.0, 96.0, 28.0),
-		Vector3(-64.0, 72.0, -76.0),
-		Vector3(-36.0, 44.0, -162.0),
-		Vector3(24.0, 22.0, -182.0),
-		sanctuary + Vector3(0.0, 7.5, 0.0),
-	])
-
-	# 6. Starlight Protection Rings guiding gentle deceleration into the crater
-	spawn_protection_ring(sanctuary + Vector3(6.0, 24.0, 42.0), sanctuary + Vector3(0, 8, 0), 8.5, Color(0.45, 0.78, 1.0), Color(0.95, 0.88, 1.0))
-	spawn_protection_ring(sanctuary + Vector3(0.0, 14.0, 20.0), sanctuary + Vector3(0, 7, 0), 7.2, Color(0.55, 0.88, 1.0), Color(1.0, 0.96, 0.80))
+	# 5. Luminous Starlight Guide Rings & Anti-Gravity Thermal Shaft
+	spawn_thermal_column(Vector3(32.0, 4.0, -90.0), 18.0, 190.0, 24.0, Color(0.55, 0.82, 1.0))
+	spawn_protection_ring(sanctuary + Vector3(0.0, 105.0, 88.0), sanctuary + Vector3(0, 12, 0), 13.0, Color(0.45, 0.78, 1.0), Color(0.95, 0.88, 1.0))
+	spawn_protection_ring(sanctuary + Vector3(0.0, 28.0, 30.0), sanctuary + Vector3(0, 7, 0), 9.5, Color(0.55, 0.88, 1.0), Color(1.0, 0.96, 0.80))
 
 func _build_earth_backdrop() -> void:
 	_earth_node = MeshInstance3D.new()
@@ -195,6 +174,7 @@ func on_world_reveal_hook() -> void:
 	_earth_target_y = _earth_base_y + 38.0
 
 func _process(delta: float) -> void:
+	super._process(delta)
 	_t += delta
 	if _earth_node and is_instance_valid(_earth_node):
 		_earth_node.position.y = lerpf(_earth_node.position.y, _earth_target_y, clampf(delta * 0.45, 0.0, 1.0))

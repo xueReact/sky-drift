@@ -1,0 +1,18 @@
+{
+  "id": "sky_bridge",
+  "order": 2,
+  "display_name": "天空虹桥",
+  "english_name": "SKY ARCH BRIDGE",
+  "subtitle": "悬桥跃水 · 碧川飞瀑",
+  "scene": "res://scenes/worlds/bridge/bridge.tscn",
+  "preview_image": "res://assets/shared/previews/sky_bridge.png",
+  "theme": "bridge",
+  "route_profiles": ["near_view", "cloud_pass", "distant_tour"],
+  "weather_presets": ["day", "sunset", "night"],
+  "weather_labels": { "day": "晴昼", "sunset": "落霞", "night": "星夜" },
+  "flight_profile": "coastal_virtual_tour",
+  "reveal_event": "river_canyon",
+  "capture_type": "protected_water_portal",
+  "safety_required": true,
+  "audio_profile": "bridge_river_layers"
+}

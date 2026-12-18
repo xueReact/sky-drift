@@ -88,7 +88,7 @@ func refresh_world_options() -> void:
 		)
 		_weather_row.add_child(b)
 
-	var route_labels := {"near_view": "近景巡游", "cloud_pass": "云层穿行", "distant_tour": "远端漫游"}
+	var route_labels := {"near_view": "低空", "cloud_pass": "高空", "distant_tour": "云巅"}
 	for r in cfg.get("route_profiles", []):
 		var rid := str(r)
 		var b := Button.new()

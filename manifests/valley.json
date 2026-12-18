@@ -1,26 +1,18 @@
 {
   "id": "verdant_valley",
-  "order": 2,
+  "order": 6,
   "display_name": "绿境深谷",
   "english_name": "VERDANT VALLEY",
-  "subtitle": "岩石、古木、薄雾与晨光峡谷",
-  "description": "沿着层叠葱郁的山脊与苔岩深谷徐徐漫游，见证金色晨曦穿透谷间云雾；最终被发光的悬浮花毯轻柔托起，展开贴谷低速滑翔。",
+  "subtitle": "翠岭森谷 · 悬浮花毯",
   "scene": "res://scenes/worlds/valley/valley.tscn",
   "preview_image": "res://assets/shared/previews/verdant_valley.png",
   "theme": "valley",
   "route_profiles": ["near_view", "cloud_pass", "distant_tour"],
-  "weather_presets": ["clear", "morning_mist", "deep_mist"],
-  "weather_labels": {
-    "clear": "晴空林海",
-    "morning_mist": "金色晨雾",
-    "deep_mist": "深谷云霭"
-  },
+  "weather_presets": ["clear", "sunset", "morning_mist"],
+  "weather_labels": { "clear": "晴昼", "sunset": "金暮", "morning_mist": "晨雾" },
   "flight_profile": "valley_glide_tour",
   "reveal_event": "golden_mist_parting",
-  "reveal_caption": "晨雾微启 · 丁达尔金光倾泻入谷",
   "capture_type": "floating_flower_canopy",
-  "capture_caption": "悬浮花毯已托起 · 贴谷花海柔滑巡游",
   "safety_required": true,
-  "audio_profile": "forest_layers",
-  "asset_manifest": "ASSET_MANIFEST.csv"
+  "audio_profile": "forest_layers"
 }

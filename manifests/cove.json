@@ -1,26 +1,18 @@
 {
   "id": "glass_cove",
-  "order": 1,
+  "order": 5,
   "display_name": "琉璃海湾",
   "english_name": "GLASS COVE",
-  "subtitle": "阳光、古堡、潮汐与蓝绿海湾",
-  "description": "从悬空观景舱启程，穿过散开的晨云俯瞰古老海湾与帆影；经由发光减速环柔滑落入幻彩水域，并切换至宁静的水下光柱观景。",
+  "subtitle": "古堡帆影 · 碧海潜境",
   "scene": "res://scenes/worlds/cove/cove.tscn",
   "preview_image": "res://assets/shared/previews/glass_cove.png",
   "theme": "ocean",
   "route_profiles": ["near_view", "cloud_pass", "distant_tour"],
-  "weather_presets": ["clear", "sunset", "mist"],
-  "weather_labels": {
-    "clear": "晴朗清晨",
-    "sunset": "金色黄昏",
-    "mist": "海岸薄雾"
-  },
+  "weather_presets": ["clear", "sunset", "night"],
+  "weather_labels": { "clear": "晴昼", "sunset": "金暮", "night": "星海" },
   "flight_profile": "coastal_virtual_tour",
   "reveal_event": "clouds_open_cove",
-  "reveal_caption": "云幔散开 · 琉璃海湾全景初现",
   "capture_type": "protected_water_portal",
-  "capture_caption": "水之传送池已承接 · 自由观赏水下光影",
   "safety_required": true,
-  "audio_profile": "coastal_layers",
-  "asset_manifest": "ASSET_MANIFEST.csv"
+  "audio_profile": "coastal_layers"
 }

@@ -1,0 +1,18 @@
+{
+  "id": "aurora_fjord",
+  "order": 4,
+  "display_name": "极光冰渊",
+  "english_name": "AURORA FJORD",
+  "subtitle": "冰晶极光 · 星穹镜海",
+  "scene": "res://scenes/worlds/aurora/aurora.tscn",
+  "preview_image": "res://assets/shared/previews/aurora_fjord.png",
+  "theme": "aurora",
+  "route_profiles": ["near_view", "cloud_pass", "distant_tour"],
+  "weather_presets": ["aurora", "violet", "dawn"],
+  "weather_labels": { "aurora": "翠光", "violet": "紫极", "dawn": "粉晓" },
+  "flight_profile": "coastal_virtual_tour",
+  "reveal_event": "aurora_bloom",
+  "capture_type": "protected_water_portal",
+  "safety_required": true,
+  "audio_profile": "aurora_layers"
+}

@@ -8,8 +8,10 @@ var _flower_canopy_glow: OmniLight3D
 
 func build_world_geometry() -> void:
 	theme_accent = Color(0.45, 0.94, 0.62)
-	deck_origin = Vector3(0.0, 94.0, 118.0)
-	_reveal_progress_t = 0.32
+	deck_origin = Vector3(0.0, 218.0, 72.0)
+	capture_surface_y = 6.0
+	capture_center_xz = Vector2(sin(-185.0 * 0.018) * 26.0, -145.0)
+	_reveal_progress_t = 0.28
 	safety.min_safe_y = -15.0
 	observation_pod.build(theme_accent, false)
 
@@ -82,35 +84,12 @@ func build_world_geometry() -> void:
 	var meadow_center := Vector3(sin(-185.0 * 0.018) * 26.0, 4.0, -185.0)
 	_build_flower_canopy(m_root, meadow_center)
 
-	# 8. Three Virtual Scale Flight Routes smoothly weaving through the gorge to the Floating Flower Canopy
-	create_route_path("near_view", [
-		Vector3(0.0, 92.0, 110.0),
-		Vector3(12.0, 62.0, 48.0),
-		Vector3(-14.0, 38.0, -28.0),
-		Vector3(-22.0, 24.0, -108.0),
-		Vector3(meadow_center.x - 6.0, 14.0, -156.0),
-		meadow_center + Vector3(0.0, 5.2, 0.0),
-	])
-	create_route_path("cloud_pass", [
-		Vector3(0.0, 93.0, 110.0),
-		Vector3(-18.0, 74.0, 52.0),
-		Vector3(16.0, 54.0, -18.0),
-		Vector3(-18.0, 34.0, -96.0),
-		Vector3(meadow_center.x + 10.0, 18.0, -152.0),
-		meadow_center + Vector3(0.0, 5.2, 0.0),
-	])
-	create_route_path("distant_tour", [
-		Vector3(0.0, 94.0, 110.0),
-		Vector3(34.0, 86.0, 42.0),
-		Vector3(36.0, 68.0, -48.0),
-		Vector3(-34.0, 48.0, -124.0),
-		Vector3(meadow_center.x - 16.0, 24.0, -162.0),
-		meadow_center + Vector3(0.0, 5.2, 0.0),
-	])
+	# 8. Thermal Updrafts & Luminous Emerald-Gold Deceleration Protection Rings
+	spawn_thermal_column(Vector3(-22.0, 8.0, -45.0), 18.0, 185.0, 26.0, Color(0.48, 0.98, 0.68))
+	spawn_thermal_column(Vector3(24.0, 8.0, -125.0), 18.0, 185.0, 26.0, Color(1.0, 0.88, 0.45))
 
-	# 9. Luminous Emerald-Gold Deceleration Protection Rings before the Flower Canopy
-	spawn_protection_ring(meadow_center + Vector3(6.0, 14.0, 34.0), meadow_center + Vector3(0, 6, 0), 7.5, Color(0.45, 0.96, 0.62), Color(1.0, 0.90, 0.45))
-	spawn_protection_ring(meadow_center + Vector3(2.0, 8.5, 16.0), meadow_center + Vector3(0, 5, 0), 6.5, Color(0.55, 1.0, 0.72), Color(1.0, 0.88, 0.55))
+	spawn_protection_ring(meadow_center + Vector3(0.0, 95.0, 85.0), meadow_center + Vector3(0, 14, 0), 11.5, Color(0.45, 0.96, 0.62), Color(1.0, 0.90, 0.45))
+	spawn_protection_ring(meadow_center + Vector3(0.0, 26.0, 28.0), meadow_center + Vector3(0, 6, 0), 8.5, Color(0.55, 1.0, 0.72), Color(1.0, 0.88, 0.55))
 
 func _build_valley_stream() -> void:
 	var stream := MeshInstance3D.new()

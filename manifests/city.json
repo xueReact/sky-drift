@@ -1,0 +1,18 @@
+{
+  "id": "neon_city",
+  "order": 1,
+  "display_name": "霓虹云城",
+  "english_name": "SKY METROPOLIS",
+  "subtitle": "昼夜摩天 · 霓虹天际",
+  "scene": "res://scenes/worlds/city/city.tscn",
+  "preview_image": "res://assets/shared/previews/neon_city.png",
+  "theme": "city",
+  "route_profiles": ["near_view", "cloud_pass", "distant_tour"],
+  "weather_presets": ["night", "day", "sunset"],
+  "weather_labels": { "night": "霓虹夜", "day": "晴昼", "sunset": "落日" },
+  "flight_profile": "coastal_virtual_tour",
+  "reveal_event": "skyline_lights",
+  "capture_type": "sky_hover_pad",
+  "safety_required": true,
+  "audio_profile": "city_layers"
+}
