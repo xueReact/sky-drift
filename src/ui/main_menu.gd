@@ -33,6 +33,7 @@ func _build_ui() -> void:
 	var base := ColorRect.new()
 	base.set_anchors_preset(Control.PRESET_FULL_RECT)
 	base.color = Color(0.04, 0.08, 0.15, 1.0)
+	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(base)
 
 	# Real in-game world preview image backdrop
@@ -41,12 +42,14 @@ func _build_ui() -> void:
 	_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_backdrop.modulate = Color(0.88, 0.92, 0.98, 0.72)
+	_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_backdrop)
 
 	# Atmospheric left-side vignette for crisp gallery legibility
 	var scrim := ColorRect.new()
 	scrim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scrim.color = Color(0.02, 0.05, 0.10, 0.44)
+	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(scrim)
 
 	var margin := MarginContainer.new()
