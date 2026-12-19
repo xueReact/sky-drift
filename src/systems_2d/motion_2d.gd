@@ -8,6 +8,7 @@ signal state_changed(old_state: int, new_state: int)
 signal paraglider_toggled(deployed: bool)
 signal speed_scale_changed(speed_mult: float)
 signal water_crossed(entered_water: bool, entry_speed: float, pos: Vector2)
+signal cloud_bounced(pos: Vector2)
 
 enum State {
 	CLIFF_WALK = 0,
@@ -17,15 +18,17 @@ enum State {
 	WATER_ENTRY_CUSHION = 4,
 	UNDERWATER_SWIM = 5,
 	SURFACE_FLOAT = 6,
+	CLOUD_SURF = 7,
 }
 
 # Vertical 2D World Coordinates (pixels):
-# Cliff deck sits high in the clouds at Y = -2150; Ocean surface is at Y = 0; Underwater seabed is at Y = +1060.
+# Cliff deck sits high in the clouds at Y = -2150; Ocean/Cloud-Sea surface is at Y = 0; Deep sanctuary is at Y = +1040.
 var cliff_origin: Vector2 = Vector2(540.0, -2150.0)
 var water_surface_y: float = 0.0
 var seabed_y: float = 1040.0
 var world_min_x: float = -760.0
 var world_max_x: float = 2860.0
+var landing_mode: String = "water" # "water" or "cloud_bounce"
 
 var state: int = State.CLIFF_WALK
 var pos: Vector2 = Vector2.ZERO
@@ -126,8 +129,10 @@ func step(delta: float, move_input: Vector2, dive_held: bool, brake_held: bool, 
 			_step_underwater_swim(dt, move_input, dive_held, brake_held, rise_held)
 		State.SURFACE_FLOAT:
 			_step_surface_float(dt, move_input, brake_held)
+		State.CLOUD_SURF:
+			_step_cloud_surf(dt, move_input, rise_held)
 
-	var now_uw := pos.y > water_surface_y + 14.0
+	var now_uw := (landing_mode == "water") and (pos.y > water_surface_y + 14.0)
 	if now_uw != _was_underwater:
 		_was_underwater = now_uw
 		is_underwater = now_uw
@@ -252,12 +257,20 @@ func _step_water_entry_cushion(dt: float, move_input: Vector2) -> void:
 	pos.x = clampf(pos.x, world_min_x, world_max_x)
 
 	if pos.y >= water_surface_y + 12.0:
-		if paraglider_open:
-			paraglider_open = false
-			paraglider_toggled.emit(false)
-		_water_timer = 0.0
-		velocity.y = clampf(velocity.y, 240.0, 340.0) # Refreshing graceful dive into crystal water!
-		_transition(State.UNDERWATER_SWIM)
+		if landing_mode == "cloud_bounce":
+			# Weightless joyful elastic bounce off the sunlit golden Cloud-Sea Sanctuary!
+			_water_timer = 0.0
+			velocity.y = -430.0
+			pos.y = water_surface_y - 4.0
+			cloud_bounced.emit(Vector2(pos.x, water_surface_y))
+			_transition(State.CLOUD_SURF)
+		else:
+			if paraglider_open:
+				paraglider_open = false
+				paraglider_toggled.emit(false)
+			_water_timer = 0.0
+			velocity.y = clampf(velocity.y, 240.0, 340.0)
+			_transition(State.UNDERWATER_SWIM)
 
 func _step_underwater_swim(dt: float, move_input: Vector2, swift_held: bool, dive_down_held: bool, rise_held: bool) -> void:
 	_water_timer += dt
@@ -314,6 +327,23 @@ func _step_surface_float(dt: float, move_input: Vector2, dive_down_held: bool) -
 		pos.y = water_surface_y + 38.0
 		_transition(State.UNDERWATER_SWIM)
 
+func _step_cloud_surf(dt: float, move_input: Vector2, rise_held: bool) -> void:
+	_water_timer += dt
+	var target_vx := facing * 175.0 + move_input.x * 260.0
+	velocity.x = lerpf(velocity.x, target_vx, 1.0 - exp(-3.6 * dt))
+	if absf(move_input.x) > 0.12:
+		facing = 1.0 if move_input.x > 0.0 else -1.0
+	# Gentle buoyant dreamlike gravity & elastic cloud-pillow rebounds!
+	velocity.y += (180.0 if not rise_held else -120.0) * dt
+	velocity.y = clampf(velocity.y, -420.0, 290.0)
+	pos += velocity * dt
+	pos.x = clampf(pos.x, world_min_x + 120.0, world_max_x - 120.0)
+	if pos.y >= water_surface_y + 24.0 and velocity.y > 0.0:
+		velocity.y = -360.0
+		cloud_bounced.emit(Vector2(pos.x, water_surface_y))
+	pos.y = maxf(pos.y, -740.0)
+	bank_tilt = lerpf(bank_tilt, clampf(-move_input.x * 0.24, -0.28, 0.28), 1.0 - exp(-5.0 * dt))
+
 func _transition(new_state: int) -> void:
 	if new_state == state:
 		return
@@ -323,11 +353,12 @@ func _transition(new_state: int) -> void:
 
 func get_state_label() -> String:
 	match state:
-		State.CLIFF_WALK: return "崖顶古堡"
-		State.EDGE_LEAP: return "跃入晴空"
+		State.CLIFF_WALK: return "云崖启程"
+		State.EDGE_LEAP: return "纵身跃出"
 		State.FREEFALL: return "极速俯冲" if is_diving_fast else "自由速降"
-		State.PARAGLIDER: return "云端滑翔"
-		State.WATER_ENTRY_CUSHION: return "轻盈入水"
+		State.PARAGLIDER: return "丝翼滑翔"
+		State.WATER_ENTRY_CUSHION: return "轻盈承接"
 		State.UNDERWATER_SWIM: return "碧海潜游"
 		State.SURFACE_FLOAT: return "海面浮游"
+		State.CLOUD_SURF: return "云海跃浪"
 	return ""

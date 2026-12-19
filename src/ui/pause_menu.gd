@@ -1,12 +1,11 @@
 class_name PauseMenu
 extends Control
-## Instant Esc Pause overlay with Resume, Return to Observation Deck, Live Weather/Route Switch,
-## World Switch, Settings, and Return to World Atlas.
+## SKY DRIFT V5.0 — Atelier Frosted Watercolor Pause Menu with Instant 4-World Switching & Live Weather Pills.
 
 signal open_settings_requested
 
+var _world_row: HBoxContainer
 var _weather_row: HBoxContainer
-var _route_row: HBoxContainer
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -16,7 +15,7 @@ func _ready() -> void:
 func _build_ui() -> void:
 	var dim := ColorRect.new()
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0.02, 0.04, 0.08, 0.68)
+	dim.color = Color(0.04, 0.06, 0.11, 0.62)
 	add_child(dim)
 
 	var center := CenterContainer.new()
@@ -24,39 +23,39 @@ func _build_ui() -> void:
 	add_child(center)
 
 	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(460, 0)
-	card.add_theme_stylebox_override("panel", UITheme.make_panel(Color(0.05, 0.08, 0.14, 0.92), Color(0.45, 0.80, 0.96, 0.35), 18, 28))
+	card.custom_minimum_size = Vector2(500, 0)
+	card.add_theme_stylebox_override("panel", UITheme.make_panel(Color(0.07, 0.09, 0.15, 0.92), Color(0.95, 0.84, 0.58, 0.45), 18, 28))
 	center.add_child(card)
 
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
 	card.add_child(vb)
 
-	var title := UITheme.make_label("漫游已暂停", 26, Color(0.96, 0.99, 1.0))
+	var title := UITheme.make_label("S K Y   D R I F T", 24, UITheme.IVORY)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(title)
 
-	var sub := UITheme.make_label("可随时返回崖顶要塞、切换晴昼/金暮/星海或调整舒适度", 14, Color(0.72, 0.85, 0.95))
+	var sub := UITheme.make_label("云 端 漫 游  ·  暂 停", 13, UITheme.GOLD)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(sub)
 
 	vb.add_child(HSeparator.new())
-	vb.add_child(UITheme.make_label("海湾天气与时段", 14, Color(0.55, 0.88, 1.0)))
+	vb.add_child(UITheme.make_label("切换境域", 13, UITheme.GOLD))
+	_world_row = HBoxContainer.new()
+	_world_row.add_theme_constant_override("separation", 8)
+	vb.add_child(_world_row)
+
+	vb.add_child(UITheme.make_label("天色与时段", 13, UITheme.GOLD))
 	_weather_row = HBoxContainer.new()
 	_weather_row.add_theme_constant_override("separation", 8)
 	vb.add_child(_weather_row)
 
-	_route_row = HBoxContainer.new()
-	_route_row.add_theme_constant_override("separation", 8)
-	_route_row.visible = false
-	vb.add_child(_route_row)
-
 	vb.add_child(HSeparator.new())
 
 	_add_btn(vb, "继续漫游", true, func(): GameManager.set_paused(false))
-	_add_btn(vb, "立即返回崖顶要塞", false, func(): GameManager.return_to_observation_deck())
-	_add_btn(vb, "舒适度与画质设置", false, func(): open_settings_requested.emit())
-	_add_btn(vb, "返回主界面", false, func(): GameManager.return_to_menu())
+	_add_btn(vb, "返回出发观景台", false, func(): GameManager.return_to_observation_deck())
+	_add_btn(vb, "舒适度与画质", false, func(): open_settings_requested.emit())
+	_add_btn(vb, "返回画卷主界面", false, func(): GameManager.return_to_menu())
 
 func _add_btn(parent: VBoxContainer, txt: String, accent: bool, cb: Callable) -> void:
 	var b := Button.new()
@@ -66,36 +65,34 @@ func _add_btn(parent: VBoxContainer, txt: String, accent: bool, cb: Callable) ->
 	parent.add_child(b)
 
 func refresh_world_options() -> void:
+	for c in _world_row.get_children():
+		c.queue_free()
 	for c in _weather_row.get_children():
 		c.queue_free()
-	for c in _route_row.get_children():
-		c.queue_free()
+
+	for wcfg in WorldRegistry.worlds:
+		var wid := str(wcfg["id"])
+		var b := Button.new()
+		b.text = str(wcfg["display_name"])
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		UITheme.style_pill(b, wid == GameManager.active_world_id)
+		b.pressed.connect(func():
+			GameManager.enter_world(wid)
+		)
+		_world_row.add_child(b)
 
 	var cfg := WorldRegistry.get_world(GameManager.active_world_id)
 	if cfg.is_empty():
 		return
 	var labels: Dictionary = cfg.get("weather_labels", {})
 	for w in cfg.get("weather_presets", []):
-		var wid := str(w)
+		var weather_id := str(w)
 		var b := Button.new()
-		b.text = str(labels.get(wid, wid))
+		b.text = str(labels.get(weather_id, weather_id))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		UITheme.style_pill(b, wid == GameManager.active_weather)
+		UITheme.style_pill(b, weather_id == GameManager.active_weather)
 		b.pressed.connect(func():
-			GameManager.change_weather(wid)
+			GameManager.change_weather(weather_id)
 			refresh_world_options()
 		)
 		_weather_row.add_child(b)
-
-	var route_labels := {"near_view": "低空", "cloud_pass": "高空", "distant_tour": "云巅"}
-	for r in cfg.get("route_profiles", []):
-		var rid := str(r)
-		var b := Button.new()
-		b.text = str(route_labels.get(rid, rid))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		UITheme.style_pill(b, rid == GameManager.active_route_scale)
-		b.pressed.connect(func():
-			GameManager.change_route_scale(rid)
-			refresh_world_options()
-		)
-		_route_row.add_child(b)

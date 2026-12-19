@@ -1,0 +1,18 @@
+{
+  "id": "cloud_citadel",
+  "order": 3,
+  "display_name": "浮空云巅",
+  "english_name": "SAKURA CLOUD CITADEL",
+  "subtitle": "浮岛飞瀑 · 弹跳云海",
+  "scene": "res://scenes/worlds/sky_isles/sky_isles.tscn",
+  "preview_image": "res://assets/shared/previews/cloud_citadel.png",
+  "theme": "sky",
+  "route_profiles": ["cloud_pass"],
+  "weather_presets": ["dawn", "clear"],
+  "weather_labels": { "dawn": "绯霞", "clear": "晴云" },
+  "flight_profile": "coastal_virtual_tour",
+  "reveal_event": "citadel_island_overlook",
+  "capture_type": "elastic_cloud_sanctuary",
+  "safety_required": true,
+  "audio_profile": "coastal_layers"
+}

@@ -28,6 +28,7 @@ func _ready() -> void:
 	main_menu.open_settings_requested.connect(_open_settings)
 	main_menu.open_album_requested.connect(_open_album)
 	main_menu.weather_preview_changed.connect(_on_menu_weather_preview)
+	main_menu.world_preview_changed.connect(_on_menu_world_preview)
 	ui_layer.add_child(main_menu)
 
 	hud = GameHUD.new()
@@ -61,6 +62,9 @@ func _on_menu_weather_preview(weather_id: String) -> void:
 	if GameManager.current_world_node and GameManager.current_world_node.has_method("apply_weather"):
 		GameManager.current_world_node.apply_weather(weather_id, false)
 
+func _on_menu_world_preview(world_id: String, weather_id: String) -> void:
+	GameManager.mount_title_diorama(world_id, weather_id)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause_menu"):
 		if settings_panel.visible:
@@ -80,13 +84,16 @@ func _on_session_state_changed(state: int) -> void:
 		settings_panel.visible = false
 		photo_album.visible = false
 
-func _on_world_loaded(_world_id: String) -> void:
+func _on_world_loaded(world_id: String) -> void:
 	var w := GameManager.current_world_node
 	if w:
 		if w.has_signal("hud_message") and not w.hud_message.is_connected(hud.show_message):
 			w.hud_message.connect(hud.show_message)
 		if w.has_signal("state_updated") and not w.state_updated.is_connected(hud.update_flight_state):
 			w.state_updated.connect(hud.update_flight_state)
+	var cfg := WorldRegistry.get_world(world_id)
+	if not cfg.is_empty():
+		hud.show_message(str(cfg.get("display_name", "")), "", 2.4)
 
 func _on_pause_toggled(paused: bool) -> void:
 	pause_menu.visible = paused

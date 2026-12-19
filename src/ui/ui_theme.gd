@@ -1,8 +1,17 @@
 class_name UITheme
 extends RefCounted
-## Refined translucent glassmorphic gallery aesthetic for SKY DRIFT UI.
+## SKY DRIFT V5.0 — Atelier / GRIS / Monument Valley Art-Book UI Design System
+## Replaces generic game boxes with warm ivory-and-burnished-gold filigree frosted watercolor panels,
+## luminous hairline dividers, and tactile hover states.
 
-static func make_panel(bg: Color = Color(0.05, 0.08, 0.13, 0.80), border: Color = Color(0.55, 0.78, 0.94, 0.28), radius: int = 14, pad: int = 18) -> StyleBoxFlat:
+const IVORY := Color(0.99, 0.97, 0.93)
+const GOLD := Color(0.92, 0.78, 0.52)
+const GOLD_SOFT := Color(0.92, 0.78, 0.52, 0.48)
+const GLASS_DARK := Color(0.06, 0.09, 0.16, 0.66)
+const GLASS_HOVER := Color(0.11, 0.17, 0.28, 0.80)
+const GLASS_ACTIVE := Color(0.86, 0.70, 0.44, 0.24)
+
+static func make_panel(bg: Color = GLASS_DARK, border: Color = GOLD_SOFT, radius: int = 12, pad: int = 14) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
 	sb.border_color = border
@@ -12,36 +21,44 @@ static func make_panel(bg: Color = Color(0.05, 0.08, 0.13, 0.80), border: Color 
 	sb.content_margin_right = pad
 	sb.content_margin_top = pad
 	sb.content_margin_bottom = pad
-	sb.shadow_color = Color(0.0, 0.0, 0.0, 0.35)
-	sb.shadow_size = 12
+	sb.shadow_color = Color(0.02, 0.04, 0.09, 0.34)
+	sb.shadow_size = 10
+	sb.shadow_offset = Vector2(0, 4)
 	return sb
 
 static func style_button(btn: Button, accent: bool = false) -> void:
-	var base_bg := Color(0.16, 0.56, 0.74, 0.92) if accent else Color(0.09, 0.13, 0.20, 0.78)
-	var hover_bg := Color(0.22, 0.68, 0.86, 0.98) if accent else Color(0.15, 0.22, 0.32, 0.92)
-	var pressed_bg := Color(0.12, 0.44, 0.60, 1.0) if accent else Color(0.06, 0.10, 0.16, 0.95)
-	var border := Color(0.56, 0.90, 1.0, 0.75) if accent else Color(0.65, 0.80, 0.95, 0.28)
-
-	btn.add_theme_stylebox_override("normal", make_panel(base_bg, border, 10, 12))
-	btn.add_theme_stylebox_override("hover", make_panel(hover_bg, Color(0.75, 0.94, 1.0, 0.75), 10, 12))
-	btn.add_theme_stylebox_override("pressed", make_panel(pressed_bg, border, 10, 12))
-	btn.add_theme_stylebox_override("focus", make_panel(hover_bg, Color(0.75, 0.94, 1.0, 0.85), 10, 12))
-	btn.add_theme_color_override("font_color", Color(0.95, 0.98, 1.0))
-	btn.add_theme_color_override("font_hover_color", Color(1.0, 1.0, 1.0))
-	btn.add_theme_font_size_override("font_size", 17 if accent else 15)
+	btn.focus_mode = Control.FOCUS_NONE
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var base_bg := Color(0.84, 0.66, 0.38, 0.90) if accent else GLASS_DARK
+	var hov_bg := Color(0.94, 0.76, 0.46, 0.98) if accent else GLASS_HOVER
+	var prs_bg := Color(0.72, 0.54, 0.28, 0.95) if accent else Color(0.08, 0.12, 0.22, 0.90)
+	var brd := Color(1.0, 0.93, 0.76, 0.90) if accent else GOLD_SOFT
+
+	var sb_n := make_panel(base_bg, brd, 28 if accent else 10, 12)
+	var sb_h := make_panel(hov_bg, Color(1.0, 0.95, 0.80, 0.95), 28 if accent else 10, 12)
+	var sb_p := make_panel(prs_bg, brd, 28 if accent else 10, 12)
+	btn.add_theme_stylebox_override("normal", sb_n)
+	btn.add_theme_stylebox_override("hover", sb_h)
+	btn.add_theme_stylebox_override("pressed", sb_p)
+	btn.add_theme_color_override("font_color", Color(0.10, 0.08, 0.06) if accent else IVORY)
+	btn.add_theme_color_override("font_hover_color", Color(0.06, 0.05, 0.04) if accent else Color.WHITE)
+	btn.add_theme_font_size_override("font_size", 16)
 
 static func style_pill(btn: Button, selected: bool) -> void:
-	var bg := Color(0.20, 0.64, 0.80, 0.90) if selected else Color(0.08, 0.12, 0.18, 0.68)
-	var border := Color(0.62, 0.94, 1.0, 0.85) if selected else Color(0.55, 0.72, 0.88, 0.25)
-	btn.add_theme_stylebox_override("normal", make_panel(bg, border, 20, 8))
-	btn.add_theme_stylebox_override("hover", make_panel(Color(0.24, 0.70, 0.86, 0.95), Color(0.75, 0.95, 1.0, 0.85), 20, 8))
-	btn.add_theme_stylebox_override("pressed", make_panel(bg, border, 20, 8))
-	btn.add_theme_color_override("font_color", Color(0.96, 0.99, 1.0))
-	btn.add_theme_font_size_override("font_size", 14)
+	btn.focus_mode = Control.FOCUS_NONE
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var bg := Color(0.92, 0.78, 0.52, 0.28) if selected else Color(0.06, 0.09, 0.16, 0.52)
+	var brd := Color(0.98, 0.88, 0.66, 0.95) if selected else Color(0.95, 0.92, 0.86, 0.28)
+	var sb := make_panel(bg, brd, 18, 7)
+	sb.content_margin_left = 15
+	sb.content_margin_right = 15
+	btn.add_theme_stylebox_override("normal", sb)
+	btn.add_theme_stylebox_override("hover", make_panel(Color(0.92, 0.78, 0.52, 0.36), Color(1.0, 0.93, 0.75, 0.95), 18, 7))
+	btn.add_theme_stylebox_override("pressed", sb)
+	btn.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86) if selected else Color(0.90, 0.92, 0.95))
+	btn.add_theme_font_size_override("font_size", 13)
 
-static func make_label(text: String, size: int = 16, col: Color = Color(0.94, 0.97, 1.0)) -> Label:
+static func make_label(text: String, size: int = 16, col: Color = IVORY) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)

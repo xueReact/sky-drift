@@ -1,0 +1,18 @@
+{
+  "id": "neon_city",
+  "order": 2,
+  "display_name": "霓虹雨城",
+  "english_name": "NEON RAIN CITY  ·  MIRROR CANAL",
+  "subtitle": "雨夜鸟居 · 霓虹镜湖",
+  "scene": "res://scenes/worlds/city/city.tscn",
+  "preview_image": "res://assets/shared/previews/neon_city.png",
+  "theme": "city",
+  "route_profiles": ["cloud_pass"],
+  "weather_presets": ["night", "day"],
+  "weather_labels": { "night": "雨夜", "day": "晴昼" },
+  "flight_profile": "coastal_virtual_tour",
+  "reveal_event": "neon_rooftop_overlook",
+  "capture_type": "protected_water_portal",
+  "safety_required": true,
+  "audio_profile": "coastal_layers"
+}

@@ -1,33 +1,33 @@
-# SKY DRIFT 云端漫游 — V4.0 Hand-Painted 2D Edition QA Report
+# SKY DRIFT V5.0 — Live GPU Verification & QA Report
 
-**Engine**: Godot `4.8-stable` (Vulkan 1.4.341 Forward+) on Windows 11 · **GPU**: NVIDIA GeForce RTX 5060  
-**Art Direction**: Hand-Painted Studio Ghibli × GRIS × Alto's Odyssey Watercolor & Gouache 2D  
-**Status**: **5 / 5 Automated Checks PASSED · 0 Failed · 0 Script/Shader Errors**
+- **Date**: 2026-12-19
+- **Engine**: Godot `4.8-stable` (Vulkan 1.4 Forward+)
+- **GPU**: NVIDIA GeForce RTX 5060
+- **Result**: **10 / 10 PASSED, 0 FAILED**
 
----
+## Automated Assertions
 
-## 1. Performance & Quality Benchmarks
+| Check | Status | Details |
+| :--- | :---: | :--- |
+| `four_hand_painted_worlds_loaded` | PASS | `count=4` |
+| `four_world_ids_ordered` | PASS | `["glass_cove", "neon_city", "cloud_citadel", "aurora_fjord"]` |
+| `reject_unsafe_manifest` | PASS | Manifest with `safety_required = false` rejected |
+| `enter_glass_cove` | PASS | `142 ms` load time |
+| `true_26frame_character_animations` | PASS | `walk=8, freefall=6, paraglider=6, swim=6` |
+| `walk_animation_playing` | PASS | Active mid-stride frame advance (`frame=4`) |
+| `paraglider_animation_playing` | PASS | Active canopy billow & leg sway (`frame=2`) |
+| `cloud_citadel_elastic_bounce` | PASS | Weightless Cloud-Sea rebound (`state=CLOUD_SURF`) |
+| `aurora_underwater_breaststroke_swim` | PASS | Safe water entry + active 6-frame breaststroke (`anim=swim`) |
+| `perf_v5_silky_above_120fps` | PASS | **151.5 FPS** (`6.60 ms` avg frame, **67 MB VRAM**) |
 
-| Metric | Measured Result |
-|---|---|
-| World Load Time (Live Title Diorama) | **119 ms** |
-| Gameplay Frame Rate (1920×1080) | **154.2 FPS** (`6.49 ms/frame`) |
-| VRAM Usage | **45 MB** |
-| Floating Torus Rings | **0** |
-| Water Entry Safety | **PASS** (smooth aerodynamic cushion + splash crown + underwater swim to `y = 263.5`) |
-| Alpha Cutout Proof (`v4_cutout_proof.png`) | **PASS** (2D connected-component extraction + white-halo color decontamination; zero edge halos) |
+## Visual & Motion Deliverables Verified
 
----
-
-## 2. Verified Visual Evidence (`tests/qa_output/`)
-
-1. `v4_cutout_proof.png` — Dark-navy verification sheet proving zero white halos across all 9 extracted sprites
-2. `v4_01_live_title_day.png` — Live Animated Sunlit Day Title Diorama
-3. `v4_02_live_title_sunset.png` — Live Golden-Hour Sunset Title Diorama
-4. `v4_03_live_title_night.png` — Live Starlit Aurora Night Title Diorama
-5. `v4_04_cliff_plank_walk.png` — Walking out onto the cantilevered weathered wooden cliff plank
-6. `v4_05_freefall_clouds.png` — Freefall dive with Verlet-physics flowing coral-red scarf & soaring seagulls
-7. `v4_06_paraglider_cove.png` — Soaring under the hand-painted coral & ocean-blue silk Paraglider over Glass Cove
-8. `v4_07_underwater_sanctuary.png` — Sunlit underwater swim through sunken mossy stone arches, pulsing jellyfish & reef fish
-9. `v4_08_underwater_night_jellyfish.png` — Night underwater exploration with shimmering sunbeams, jellyfish & bobbing tall ships above
-10. `SKY_DRIFT_V4_2D_GlassCove.mp4` — 24-second Continuous Hand-Painted 2D Gameplay Showcase Video
+1. `tests/qa_output/v5_01_glass_cove_walk.png` — Mid-stride walk frame + Atelier Flight HUD & gold AltitudeCompass
+2. `tests/qa_output/v5_02_neon_city_rooftop.png` — Rain-soaked shrine torii rooftop + live diagonal anime rain shader
+3. `tests/qa_output/v5_03_neon_city_flight_canal.png` — Animated silk paraglider soaring above organic liquid neon mirror canal
+4. `tests/qa_output/v5_04_cloud_citadel_sakura.png` — Floating Laputa sky-islands, misty waterfalls, sakura petals & paraglider
+5. `tests/qa_output/v5_05_cloud_citadel_bounce.png` — Volumetric rose-gold/lavender Cloud-Sea elastic rebound
+6. `tests/qa_output/v5_06_aurora_fjord_cliff.png` — Live 3-curtain sweeping Aurora Borealis silk shader + starfield
+7. `tests/qa_output/v5_07_aurora_underwater_swim.png` — Active breaststroke swim among bioluminescent jellyfish & sunken arches
+8. `tests/qa_output/v5_08_atelier_main_menu_4worlds.png` — Atelier art-book main menu framing the live animated world + 4 fresh gallery thumbnails
+9. `tests/qa_output/SKY_DRIFT_V5_2D_4Worlds.mp4` — 28-second 24fps 4-world showcase recording

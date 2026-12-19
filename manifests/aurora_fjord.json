@@ -1,0 +1,18 @@
+{
+  "id": "aurora_fjord",
+  "order": 4,
+  "display_name": "星海极光",
+  "english_name": "AURORA STAR FJORD",
+  "subtitle": "极光舞幕 · 荧光星湖",
+  "scene": "res://scenes/worlds/aurora/aurora.tscn",
+  "preview_image": "res://assets/shared/previews/aurora_fjord.png",
+  "theme": "aurora",
+  "route_profiles": ["cloud_pass"],
+  "weather_presets": ["aurora", "violet"],
+  "weather_labels": { "aurora": "翠光", "violet": "紫幕" },
+  "flight_profile": "coastal_virtual_tour",
+  "reveal_event": "aurora_cliff_overlook",
+  "capture_type": "protected_water_portal",
+  "safety_required": true,
+  "audio_profile": "coastal_layers"
+}
