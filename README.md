@@ -15,15 +15,15 @@ V3.0 阶段暂停堆叠低精度关卡，集中全部美术与工程资源，基
 
 | 崖顶古堡木台（实景石墙与牛仔织物袖口双手） | 悬崖高速自由速降（真实三维视差与古帆船） |
 |---|---|
-| ![Cliff Overlook](tests/qa_output/v3_01_cliff_overlook_fp.png) | ![Freefall Dive](tests/qa_output/v3_03_freefall_dive_fp.png) |
+| ![Cliff Overlook](docs/images/v3/cliff_overlook.jpg) | ![Freefall Dive](docs/images/v3/freefall_dive.jpg) |
 
 | 第一/第三人称 13 气室滑翔伞翱翔 | 受保护自然入水与水下丁达尔光束潜游 |
 |---|---|
-| ![Paraglider Soar](tests/qa_output/v3_05_paraglider_tp.png) | ![Underwater Reef Swim](tests/qa_output/v3_08_underwater_reef_swim_fp.png) |
+| ![Paraglider Soar](docs/images/v3/paraglider_soar.jpg) | ![Underwater Reef Swim](docs/images/v3/underwater_swim.jpg) |
 
 | 金暮日落海湾光影 | 极简全屏沉浸主界面 |
 |---|---|
-| ![Sunset Cove](tests/qa_output/v3_06_cove_sunset_hero.png) | ![Main Menu](tests/qa_output/v3_10_main_menu.png) |
+| ![Sunset Cove](docs/images/v3/sunset_cove.jpg) | ![Main Menu](docs/images/v3/main_menu.jpg) |
 
 ---
 
