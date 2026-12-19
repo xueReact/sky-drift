@@ -1,7 +1,9 @@
 extends Node
-## Main application root connecting WorldContainer, World Atlas Menu, HUD, Pause Menu, Settings, and Photo Album.
+## SKY DRIFT V4.0 Main application root:
+## Keeps our living hand-painted 2D Glass Cove diorama alive right behind the transparent Main Menu,
+## transitioning seamlessly into gameplay with ZERO loading cut!
 
-var world_container: Node3D
+var world_container: Node
 var ui_layer: CanvasLayer
 var main_menu: MainMenu
 var hud: GameHUD
@@ -12,7 +14,7 @@ var photo_album: PhotoAlbumPanel
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
-	world_container = Node3D.new()
+	world_container = Node.new()
 	world_container.name = "WorldContainer"
 	world_container.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(world_container)
@@ -25,6 +27,7 @@ func _ready() -> void:
 	main_menu = MainMenu.new()
 	main_menu.open_settings_requested.connect(_open_settings)
 	main_menu.open_album_requested.connect(_open_album)
+	main_menu.weather_preview_changed.connect(_on_menu_weather_preview)
 	ui_layer.add_child(main_menu)
 
 	hud = GameHUD.new()
@@ -51,6 +54,13 @@ func _ready() -> void:
 	GameManager.world_loaded.connect(_on_world_loaded)
 	GameManager.pause_toggled.connect(_on_pause_toggled)
 
+	# Mount the living 2D Glass Cove diorama immediately behind the gallery Main Menu!
+	GameManager.mount_title_diorama("glass_cove", "clear")
+
+func _on_menu_weather_preview(weather_id: String) -> void:
+	if GameManager.current_world_node and GameManager.current_world_node.has_method("apply_weather"):
+		GameManager.current_world_node.apply_weather(weather_id, false)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause_menu"):
 		if settings_panel.visible:
@@ -73,9 +83,9 @@ func _on_session_state_changed(state: int) -> void:
 func _on_world_loaded(_world_id: String) -> void:
 	var w := GameManager.current_world_node
 	if w:
-		if w.has_signal("hud_message"):
+		if w.has_signal("hud_message") and not w.hud_message.is_connected(hud.show_message):
 			w.hud_message.connect(hud.show_message)
-		if w.has_signal("state_updated"):
+		if w.has_signal("state_updated") and not w.state_updated.is_connected(hud.update_flight_state):
 			w.state_updated.connect(hud.update_flight_state)
 
 func _on_pause_toggled(paused: bool) -> void:

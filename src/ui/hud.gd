@@ -97,7 +97,7 @@ func _build_ui() -> void:
 	_keycaps_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_keycaps_row)
 
-	for pair in [["Space", "滑翔伞"], ["Shift", "俯冲"], ["滚轮", "调速"], ["N", "昼夜"], ["V", "视角"], ["C", "拍照"], ["R", "重跳"]]:
+	for pair in [["A / D", "飞行转向"], ["Space", "滑翔伞 / 上浮"], ["Shift", "俯冲"], ["滚轮", "调速"], ["N", "晴暮星"], ["C", "留影"], ["R", "回崖顶"]]:
 		var chip := PanelContainer.new()
 		chip.add_theme_stylebox_override("panel", UITheme.make_panel(Color(0.04, 0.07, 0.12, 0.50), Color(0.7, 0.86, 1.0, 0.22), 8, 6))
 		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -153,15 +153,15 @@ func update_flight_state(state: int, label: String, progress: float, speed_mult:
 		return
 
 	match state:
-		MotionSystem.State.CLIFF_WALK:
+		Motion2D.State.CLIFF_WALK:
 			_center_prompt.visible = true
-			_center_prompt_lbl.text = "[W / F]  跃出崖顶木台"
-		MotionSystem.State.UNDERWATER_SWIM:
+			_center_prompt_lbl.text = "[D / Space]  跃出崖顶木台"
+		Motion2D.State.UNDERWATER_SWIM:
 			_center_prompt.visible = true
-			_center_prompt_lbl.text = "[Space] 上浮  ·  [Ctrl] 下潜  ·  [R] 返回崖顶"
-		MotionSystem.State.SURFACE_FLOAT:
+			_center_prompt_lbl.text = "[WASD] 潜游  ·  [Space] 上浮  ·  [R] 回崖顶"
+		Motion2D.State.SURFACE_FLOAT:
 			_center_prompt.visible = true
-			_center_prompt_lbl.text = "[Ctrl] 潜入水下  ·  [R] 返回崖顶"
+			_center_prompt_lbl.text = "[S / Ctrl] 潜入水下  ·  [R] 回崖顶"
 		_:
 			_center_prompt.visible = false
 

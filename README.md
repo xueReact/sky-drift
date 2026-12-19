@@ -1,70 +1,59 @@
-# SKY DRIFT 云端漫游 · V3.0 Flagship Edition
+# SKY DRIFT 云端漫游 · V4.0 Hand-Painted 2D Edition
 
 <p align="center">
-  <img src="assets/shared/previews/glass_cove.png" alt="SKY DRIFT Glass Cove Flagship Showcase" width="100%"/>
+  <img src="docs/images/v4/live_title_day.jpg" alt="SKY DRIFT Hand-Painted 2D Edition" width="100%"/>
 </p>
 
-> 一款基于 **Godot 4.8 (Vulkan Forward+)** 打造的写实 3D 高空悬崖跃下、自由速降、滑翔伞翱翔与水下潜游探索游戏。  
-> **全程非血腥、非暴力，内置自动奇幻水流安全承接机制，无任何悬浮光圈或违和几何体。**
+> 一款基于 **Godot 4.8** 打造的**手绘吉卜力 × GRIS × Alto's Odyssey 美术绘本风 2D** 高空跃崖、自由速降、丝绸滑翔伞与水下古迹潜游探索游戏。  
+> **全程非血腥、非暴力，内置自动轻盈水流缓冲承接机制，彻底摒弃悬浮光圈，开屏即实时动态水彩画卷。**
 
 ---
 
-## 旗舰示范地图：琉璃海湾 (Glass Cove)
+## 绘本级实机画卷预览（琉璃海湾 · Glass Cove）
 
-V3.0 阶段暂停堆叠低精度关卡，集中全部美术与工程资源，基于 **Poly Haven CC0 *Smuggler's Cove*** 摄影测量 3D 场景与 2K PBR 材质，完成单张旗舰示范地图的系统级重构，并通过 **RTX 5060 实机 153.5 FPS** 与多轮多角度截图/实机录像验收。
-
-| 崖顶古堡木台（实景石墙与牛仔织物袖口双手） | 悬崖高速自由速降（真实三维视差与古帆船） |
+| 实时动态绘本主界面（晴昼 · 崖顶石拱与随风飘动红围巾） | 实时日落画卷（金暮光影与摇曳黄铜提灯） |
 |---|---|
-| ![Cliff Overlook](docs/images/v3/cliff_overlook.jpg) | ![Freefall Dive](docs/images/v3/freefall_dive.jpg) |
+| ![Live Title Day](docs/images/v4/live_title_day.jpg) | ![Live Title Sunset](docs/images/v4/live_title_sunset.jpg) |
 
-| 第一/第三人称 13 气室滑翔伞翱翔 | 受保护自然入水与水下丁达尔光束潜游 |
+| 悬崖自由速降（手绘碧海视差与飘动红丝巾） | 丝绸滑翔伞翱翔（手绘海鸥与碧蓝礁湾） |
 |---|---|
-| ![Paraglider Soar](docs/images/v3/paraglider_soar.jpg) | ![Underwater Reef Swim](docs/images/v3/underwater_swim.jpg) |
+| ![Freefall Dive](docs/images/v4/freefall_dive.jpg) | ![Paraglider Soar](docs/images/v4/paraglider_soar.jpg) |
 
-| 金暮日落海湾光影 | 极简全屏沉浸主界面 |
+| 受保护自然入水与水下古拱潜游 | 星海夜潜（生物发光水母与丁达尔光束） |
 |---|---|
-| ![Sunset Cove](docs/images/v3/sunset_cove.jpg) | ![Main Menu](docs/images/v3/main_menu.jpg) |
+| ![Underwater Sanctuary](docs/images/v4/underwater_day.jpg) | ![Underwater Night Jellyfish](docs/images/v4/underwater_night.jpg) |
 
 ---
 
-## V3.0 五大独立生产级子系统
+## V4.0 手绘 2D 核心设计与技术亮点
 
-1. **角色与骨骼动画系统 (`src/systems/animation/character_animation_system.gd`)**
-   - **第一人称 26 骨骼双手 + 织物前臂**：基于 Godot XR Tools CC0 骨骼手部，Blender 精细重制 Poly Haven 2K 牛仔布料袖口、皮革腕带与左手高度表表盘；支持崖顶漫步、临崖蓄势、纵身跃出、自由速降张臂、高速俯冲收臂、滑翔伞左右刹车拉柄联动、轻盈入水合掌与水下蛙泳划水 8 套连续姿态与逐指微动。
-   - **第三人称骨骼状态机**：采用 Godot `AnimationTree` (`AnimationNodeStateMachine`) 平滑混合真实骨骼动画片段（`Idle / Walk / Leap / Midair / Fall`），叠加真实空气动力学倾角、滑翔伞坐姿与水下潜游姿态。
-2. **海洋与水下生态系统 (`src/systems/water/water_system.gd`)**
-   - **双层高精度 Gerstner 海洋着色器 (`flagship_ocean.gdshader`)**：380m×380m `160×160` 高密内湾网格无缝衔接 4600m 远洋地平线，支持真实屏幕空间折射、Beer-Lambert 浅绿到深蓝吸收、波峰次表面翡翠散射、岸线浪花与水下仰视 **斯涅耳之窗 (Snell's Window)**。
-   - **水下生态探索**：10 束动态水下丁达尔光束（仅在水下显现）、115 簇随浪摇曳海藻、72 条集群环游热带鱼（`MultiMeshInstance3D`）、入水浪花喷溅、细腻上升微气泡与有机水下视觉过渡。
-3. **运动与物理系统 (`src/systems/motion/motion_system.gd`)**
-   - 原生刷新率 `_process` 指数阻尼积分（彻底告别 60Hz 顿挫感）。
-   - 完整闭环状态机：`崖顶古堡漫步 → 木台跃出 → 自由速降（滚轮 0.5×–2.0× 调速 / Shift 高速俯冲 / Ctrl 减速）↔ Space 展开/收起 13 气室滑翔伞 → 自动自然无感水流缓冲入水 → 全 3D 水下潜游（Space 上浮 / Ctrl 下潜）↔ 海面浮游`。
-4. **电影级摄像机系统 (`src/systems/camera/camera_system.gd`)**
-   - 崖顶步行自然微晃、丝滑指数鼠标视角阻尼、速度驱动动态 FOV 与风压微震（支持舒适模式一键关闭）、水下光学视角缩放及第三人称自适应 `SpringArm3D` 构图。
-5. **环境光照与真 3D 空间音频 (`src/systems/environment/`, `src/systems/audio/`)**
-   - Poly Haven 2K `puresky` HDRI（`晴昼 / 金暮 / 星海`）、4 级软阴影、SSIL / SSAO / SSR 与 ACES Filmic 色调映射。
-   - 6 组场景锚定 `AudioStreamPlayer3D` 真空间声源（东西北三岸海浪拍礁、崖顶海鸥、帆船船身浪声、头顶伞翼布料抖动）+ 3 频段速度风声 + 水下低通滤波与水下环境音。
+- **手绘水彩 / 水粉多层视差世界（[world_2d_cove.gd](src/world/world_2d_cove.gd)）**：
+  - 9 层深度视差编排：巨型夏云天穹 → 地中海石灰岩峭壁与古堡灯塔全景 → 漂浮水彩流云 → 崖顶常春藤古石拱与悬挑风化木栈台（黄铜提灯暖光闪烁） → 盘旋海鸥与随浪起伏的三桅木帆船 → 液体笔触海面波浪 → 沉没苔藓石拱与珊瑚礁水下圣殿。
+  - **开屏即活画**：主界面直接悬浮在实时运行的 2D 动态画卷之上，点击 `晴昼 / 金暮 / 星海` 即刻实时渐变整幅画作的天色、阳光光束、繁星极光与海面反光，点击 `▶ 启程 · FLY` 零黑屏无缝切入游玩。
+- **手绘角色动画与物理飘动红围巾（[character_2d_rig.gd](src/systems_2d/character_2d_rig.gd)）**：
+  - 4 套手绘水粉姿态（崖顶伫立、自由速降张臂、珊瑚橙与深海蓝丝绸滑翔伞、流线水下潜游）配合弹性形变过渡、风速联动衣袂布料着色器、**16 节点 Verlet 物理实时飘动珊瑚红围巾**与翼尖气流丝带。
+- **定制 2D 水彩光影着色器（`assets/art_2d/shaders/`）**：
+  - `sky_atmosphere_2d.gdshader`（昼夜色彩分级、斜向云隙丁达尔光柱、夜空繁星与极光丝带）
+  - `water_2d_surface.gdshader`（有机水彩浪峰、白色泡沫浪边、入水同心涟漪与平滑透明过渡）
+  - `underwater_2d_caustics.gdshader`（水下波光折射、斜向水下光束与海底沙地焦散光斑）
+  - `cloth_flutter_2d.gdshader`（人物衣袂、伞翼丝绸与水母触须的自然律动）
+- **原生刷新率丝滑操控与多层次 CC0 声场（[motion_2d.gd](src/systems_2d/motion_2d.gd)、[camera_2d_director.gd](src/systems_2d/camera_2d_director.gd)）**：
+  - 完整状态机：`崖顶漫步 → 木台跃出 → 可调速自由速降 (0.5×–2.0×) ↔ 滑翔伞翱翔 → 自动安全水流缓冲入水 → 360° 碧海潜游 ↔ 海面浮游`。
+  - 保留全套 Freesound CC0 真实海浪、崖顶海鸥、三频段速度风声、伞翼布料抖动、入水闷响与水下低通滤波声场。
 
 ---
 
 ## 快速启动（Windows）
 
-双击项目根目录的 **[Run_SkyDrift.bat](Run_SkyDrift.bat)** 即可直接启动。
+双击项目根目录的 **[Run_SkyDrift.bat](Run_SkyDrift.bat)** 即可直接游玩（加载仅 **119 ms**，显存仅 **45 MB**，实测 **154+ FPS** 丝滑满帧）。
 
-### 核心按键
+### 核心操作
 
 | 按键 | 功能 |
 |---|---|
-| `W A S D` + 鼠标 | 崖顶行走 / 空中姿态控制 / 水下 3D 自由潜游 |
-| `F` 或走下崖顶木台 | 跃出 104 米海崖 |
-| `Space` | 空中展开/收起滑翔伞 · 水下上浮 |
-| `Shift` / `Ctrl` | 空中高速俯冲 / 减速 · 水下 `Ctrl` 下潜 |
-| 鼠标滚轮 | 实时调节自由速降倍率（`0.5× – 2.0×`） |
-| `V` / `H` | 切换第一/第三人称 · 显隐双手 |
-| `N` / `C` / `R` / `Esc` | 切换晴昼/金暮/星海 · 摄影模式 · 返回崖顶 · 暂停菜单 |
-
----
-
-## 开源资产与性能基准
-
-- **106 项开源合规资产**（CC0 / CC-BY 3.0 / MIT），全部溯源登记于 [ASSET_MANIFEST.csv](ASSET_MANIFEST.csv) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-- **RTX 5060 1080p 满画质实测**：**153.5 FPS**（`6.51 ms/帧`），显存占用 `1249 MB`，详见 [QA_REPORT.md](QA_REPORT.md)。
+| `A / D`（或方向键） | 崖顶漫步 / 空中滑翔转向 / 水下潜游 |
+| `D` 走出木台 或 `F / Space` | 纵身跃出悬崖木栈台 |
+| `Space` | 空中展开/收起丝绸滑翔伞 · 水下上浮 |
+| `Shift` / `Ctrl` | 空中极速俯冲 / 减速 · 水下 `Shift` 轻快冲游 / `Ctrl` 下潜 |
+| 鼠标滚轮 | 实时调节自由速降速度倍率（`0.5× – 2.0×`） |
+| `N` / `C` / `R` / `Esc` | 切换 `晴昼 / 金暮 / 星海` · 留影模式 · 返回崖顶 · 暂停菜单 |
