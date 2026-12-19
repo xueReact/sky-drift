@@ -1,48 +1,102 @@
-# SKY DRIFT 云端漫游 V2.0
+<div align="center">
 
-**7 大高空立体奇景 · 丝滑自由速降 · 可随时开合 3D 滑翔伞 · 真实风流动感（Godot 4.8 Forward+）**
+# SKY DRIFT · 云端漫游
 
----
+**高空自由速降 · 立体 3D 滑翔伞 · 7 座奇幻 3D 世界**
 
-## V2.0 重大升级
+[![Engine](https://img.shields.io/badge/Godot-4.8_Forward+-478CBF?style=flat-square&logo=godotengine&logoColor=white)](https://godotengine.org/)
+[![Platform](https://img.shields.io/badge/Platform-Windows_PC-0078D6?style=flat-square&logo=windows&logoColor=white)](#快速开始)
+[![Worlds](https://img.shields.io/badge/Worlds-7_3D_Realms-00B4D8?style=flat-square)](#七大立体世界)
+[![Performance](https://img.shields.io/badge/RTX_5060-200+_FPS-76B900?style=flat-square)](#)
+[![Assets](https://img.shields.io/badge/Open_Assets-CC0_%2F_CC--BY_%2F_MIT-F4A261?style=flat-square)](THIRD_PARTY_NOTICES.md)
 
-1. **7 座差异化 3D 世界（全部支持实时 `N` 键一键昼夜/气候切换）**：
-   - **01 霓虹云城（Sky Metropolis）**：68 座玻璃幕墙与霓虹摩天楼群、空中光轨车流、**晴昼 / 落日 / 霓虹夜** 三态实时切换、高空速降与楼间热气流滑翔、空中磁浮缓冲台承接。
-   - **02 天空虹桥（Sky Arch Bridge）**：380 米双塔悬索拱桥悬于翠绿河谷百米之上，从玻璃观景台纵身跃入湍急碧川与湖海，穿过前方双桥巨拱与双崖飞瀑，支持滑翔穿桥或高速扎入水之传送池。
-   - **03 浮空云岛（Floating Isles）**：24 座立体雕塑浮空巨岩与古堡遗迹、悬空飞瀑直落玫瑰金云海，配备弹性**柔软云床回弹**承接。
-   - **04 极光冰渊（Aurora Fjord）**：极地冰川峡湾、半透明蓝冰晶塔、动态体积感**翡翠/紫极极光丝带**与星穹镜海。
-   - **05 琉璃海湾（Glass Cove）**：无边界碧海孤岛、古堡、帆船与水下光柱观景。
-   - **06 绿境深谷（Verdant Valley）**：晴空林海峡谷与悬浮野花毯巡游。
-   - **07 月面静海（Lunar Sea）**：低重力月面环形山、深空星河与蔚蓝地球“地出”。
-2. **原生刷新率丝滑操控（彻底消除 60Hz 顿挫）**：运动积分、视角阻尼与手部反馈全部迁移至原生渲染帧率 `_process` 并采用指数平滑（`1 - exp(-k·dt)`），关闭物理插值冲突与 60 FPS 上限锁定，实测全 7 场景 **203–210 FPS**。
-3. **自由速降 + 可随时调速 + 真实 3D 滑翔伞**：
-   - 200–290m 高空纵身跃下（按 `F`/`Space` 或直接**向前走下悬空边缘**即可自动跃出），具备强烈重力加速感；
-   - **鼠标滚轮**随时微调速降倍率（`0.5×` ~ `2.0×`）；按住 **`Shift`** 俯冲加速、按住 **`Ctrl`** 展臂减速；
-   - 空中按 **`Space`** 随时展开/收起 **13 气室立体 3D 滑翔伞**（第一人称双手上举紧握左右操纵手柄并随转向拉动，抬头可见伞翼；第三人称可见完整伞翼、伞绳与翼尖气流拖尾），穿过发光热气流柱可不断爬升翱翔！
-4. **沉浸式风流动感**：260 根速度矢量对齐的 3D 空气流线、翼尖气流拖尾带、屏幕边缘径向风压流动着色器、手部高频风振与三层风声动态混音。
-5. **去文字化高颜值视觉界面**：全屏 3D 实景图册主界面 + 底部 7 世界画廊胶片栏 + 极简胶囊操作提示，彻底告别大段说明文字。
+<br/>
+
+![SKY DRIFT World Atlas](docs/images/hero_menu.jpg)
+
+*纵身跃入云端，在摩天霓虹、悬桥飞瀑、浮空云岛与极光冰渊间自由速降或展开滑翔伞，最终由奇幻水域、柔软云床或星光气环温柔承接。*
+
+</div>
 
 ---
 
-## 操作速查
+## 核心玩法与视觉亮点
 
-| 按键 | 功能 |
-|---|---|
-| `W / A / S / D` | 观景台行走（走过发光边缘自动跃下）；空中自由控制滑行与转向 |
-| `鼠标移动` | 丝滑 360° 自由环顾 |
-| `F` 或 `Space`（台上） | 跃入云端 |
-| `Space`（空中） | **展开 / 收起 3D 滑翔伞**（无限自由切换） |
-| `Shift`（按住） | **高速俯冲加速** |
-| `Ctrl`（按住） | **展臂空气刹车减速** |
-| `鼠标滚轮` | **实时调整降落速度倍率**（`0.5×` – `2.0×`） |
-| `N` | **空中一键切换昼夜 / 落日 / 极光气候** |
-| `V` | 无缝切换第一人称（精细手套双手）/ 第三人称（完整探索者 + 滑翔伞） |
-| `C` | 摄影模式（隐藏全部 UI，左键/空格带快门闪光拍照存图鉴） |
-| `R` | 一键重返起跳高台 |
-| `Esc` | 暂停 / 切换画质与防眩晕舒适设置 |
+- **自由速降 × 实时调速**：200–290m 高空纵身跃下，`Shift` 缩身高速俯冲、`Ctrl` 展臂空气刹车，**鼠标滚轮**随时切换 `0.5×` – `2.0×` 降落速度。
+- **随时开合 3D 滑翔伞**：空中按 `Space` 展开 13 气室立体伞翼与翼尖气流拖尾，飞入发光热气流柱可持续爬升翱翔，随时收伞切回急坠。
+- **沉浸风流动感**：260 根速度矢量 3D 空气流线、屏幕径向风压流动着色器、手部高频风振与三层动态风声混音。
+- **双视角无缝切换**：第一人称 26 骨精细露指手套双手（支持扶栏、俯冲、紧握伞柄与浮游姿态）与第三人称完整探索者按 `V` 瞬切。
+- **空中一键切昼夜**：飞行途中随时按 `N` 切换晴昼、落日、霓虹夜与极光气候；按 `C` 隐藏 UI 拍照收入风景图鉴。
+- **原生高刷丝滑体验**：全渲染帧率平滑运动与视角阻尼，强制自动奇幻安全承接，全程非暴力无伤害。
+
+| 霓虹云城 · 3D 滑翔伞夜景 | 天空虹桥 · 碧川翼展滑翔 | 第一人称精细绑定双手 |
+| :---: | :---: | :---: |
+| ![Paraglider Neon City](docs/images/feature_paraglider_city.jpg) | ![Paraglider Bridge](docs/images/feature_paraglider_bridge.jpg) | ![First Person Hands](docs/images/feature_fp_hands.jpg) |
 
 ---
 
-## 启动方式
+## 七大立体世界
 
-在文件资源管理器中进入项目目录，**双击 [`Run_SkyDrift.bat`](Run_SkyDrift.bat)** 即可直接游玩。
+| 01 霓虹云城 · 霓虹夜 | 01 霓虹云城 · 晴昼 |
+| :---: | :---: |
+| ![Neon City Night](docs/images/world_city_night.jpg) | ![Neon City Day](docs/images/world_city_day.jpg) |
+| **02 天空虹桥 · 悬桥跃水** | **03 浮空云岛 · 瀑落天境** |
+| ![Sky Arch Bridge](docs/images/world_bridge.jpg) | ![Floating Sky Isles](docs/images/world_sky_isles.jpg) |
+| **04 极光冰渊 · 镜海星穹** | **05 琉璃海湾 · 古堡帆影** |
+| ![Aurora Fjord](docs/images/world_aurora.jpg) | ![Glass Cove](docs/images/world_cove.jpg) |
+
+| 06 绿境深谷 · 悬浮花毯 | 07 月面静海 · 蔚蓝地出 |
+| :---: | :---: |
+| ![Verdant Valley](docs/images/world_valley.jpg) | ![Lunar Sea](docs/images/world_lunar.jpg) |
+
+---
+
+## 操作一览
+
+| 按键 | 功能 | 按键 | 功能 |
+| :---: | :--- | :---: | :--- |
+| **`W A S D`** | 观景台行走（过边缘自动跃出）/ 空中转向 | **`Space`** | 空中展开 / 收起 **3D 滑翔伞** |
+| **`鼠标移动`** | 360° 自由环顾 | **`Shift` / `Ctrl`** | 高速俯冲加速 / 展臂减速 |
+| **`鼠标滚轮`** | 实时调节降落速度（`0.5× – 2.0×`） | **`N`** | 空中一键切换昼夜 / 气候 |
+| **`V`** | 切换第一 / 第三人称 | **`C`** | 摄影模式（左键/空格拍照存图鉴） |
+| **`F` / `R`** | 启程（终点进下一世界）/ 重返高台 | **`Esc`** | 暂停 / 画质与防眩晕舒适设置 |
+
+---
+
+## 快速开始
+
+### 环境依赖
+- **Godot 4.8-stable**（Vulkan Forward+）
+- **Python 3.12+** & **Blender 5.x**（仅首次拉取与构建开放资产时需要）
+
+### 运行步骤
+
+```bash
+# 1. 克隆仓库
+git clone https://github.com/xueReact/sky-drift.git
+cd sky-drift
+
+# 2. 自动下载并校验开放 3D 资产、HDRI 与音效（CC0 / CC-BY / MIT）
+python tools/fetch_assets.py
+python tools/fetch_v2_assets.py
+
+# 3. 使用 Blender 生成优化网格、地形与角色
+blender --background --python tools/process_hands_and_character_blender.py
+blender --background --python tools/build_terrains_blender.py
+blender --background --python tools/build_paraglider_and_landmarks_blender.py
+blender --background --python tools/optimize_photogrammetry_blender.py
+python tools/clean_unused_bins.py
+
+# 4. 使用 Godot 4.8 启动（或直接双击 Run_SkyDrift.bat）
+godot --path .
+```
+
+---
+
+## 开放资产与许可
+
+所有第三方摄影测量模型、HDRI 天空、PBR 贴图、绑定手部、探索者模型及自然音效均来自经核验的开放许可项目（Poly Haven CC0、Godot XR Tools CC0、Godot TPS Demo CC-BY 3.0、Freesound CC0、Godot Engine MIT），完整溯源与 SHA-256 校验详见：
+
+- [`ASSET_MANIFEST.csv`](ASSET_MANIFEST.csv)
+- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
+- [`licenses/`](licenses/)

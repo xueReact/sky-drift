@@ -1,7 +1,23 @@
 .godot/
 assets/raw/
 tools/godot/
-tests/qa_output/video_frames/
+tests/qa_output/
 *.part
 *.log
+*.translation
+ASSET_MANIFEST.csv.import
 __pycache__/
+
+# Large external CC0/CC-BY photogrammetry & audio packs (rebuild via tools/fetch_assets.py + Blender pipeline)
+assets/imported/audio/
+assets/imported/character/
+assets/imported/city/
+assets/imported/cove/
+assets/imported/ice/
+assets/imported/lunar/
+assets/imported/valley/
+assets/imported/hands/xr_tools/
+assets/imported/hands/webxr/
+assets/imported/shared/hdris/
+assets/imported/shared/*_terrain.glb
+assets/imported/shared/floating_isle_monolith.glb
