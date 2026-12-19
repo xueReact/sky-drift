@@ -99,11 +99,44 @@ def build_sleeve_material(name: str):
     mat = bpy.data.materials.new(name=name)
     mat.use_nodes = True
     nt = mat.node_tree
-    bsdf = nt.nodes.get("Principled BSDF")
-    # Deep charcoal-navy matte technical flight jacket fabric
-    bsdf.inputs["Base Color"].default_value = (0.06, 0.09, 0.13, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.78
-    bsdf.inputs["Metallic"].default_value = 0.06
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    # Use real Poly Haven CC0 denim_fabric PBR textures for authentic woven jacket sleeves!
+    tex_dir = ROOT / "assets" / "imported" / "hands" / "textures" / "denim_fabric_1k"
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (3.2, 4.5, 1.0)
+    nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+
+    alb = tex_dir / "denim_fabric_albedo.jpg"
+    nrm = tex_dir / "denim_fabric_normal.jpg"
+    rgh = tex_dir / "denim_fabric_roughness.jpg"
+    if alb.exists():
+        ta = nt.nodes.new("ShaderNodeTexImage")
+        ta.image = load_image_safe(alb, "sRGB")
+        nt.links.new(mp.outputs["Vector"], ta.inputs["Vector"])
+        nt.links.new(ta.outputs["Color"], bsdf.inputs["Base Color"])
+    else:
+        bsdf.inputs["Base Color"].default_value = (0.08, 0.12, 0.18, 1.0)
+    if nrm.exists():
+        tn = nt.nodes.new("ShaderNodeTexImage")
+        tn.image = load_image_safe(nrm, "Non-Color")
+        nm = nt.nodes.new("ShaderNodeNormalMap")
+        nm.inputs["Strength"].default_value = 0.95
+        nt.links.new(mp.outputs["Vector"], tn.inputs["Vector"])
+        nt.links.new(tn.outputs["Color"], nm.inputs["Color"])
+        nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    if rgh.exists():
+        tr = nt.nodes.new("ShaderNodeTexImage")
+        tr.image = load_image_safe(rgh, "Non-Color")
+        nt.links.new(mp.outputs["Vector"], tr.inputs["Vector"])
+        nt.links.new(tr.outputs["Color"], bsdf.inputs["Roughness"])
+    else:
+        bsdf.inputs["Roughness"].default_value = 0.82
+    bsdf.inputs["Metallic"].default_value = 0.04
     return mat
 
 
@@ -112,10 +145,22 @@ def build_cuff_ring_material(name: str):
     mat.use_nodes = True
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
-    # Dark brushed titanium cuff trim
-    bsdf.inputs["Base Color"].default_value = (0.18, 0.22, 0.28, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.36
-    bsdf.inputs["Metallic"].default_value = 0.80
+    # Weathered saddle-leather & brass wrist cuff clasp
+    bsdf.inputs["Base Color"].default_value = (0.20, 0.14, 0.10, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.44
+    bsdf.inputs["Metallic"].default_value = 0.25
+    return mat
+
+
+def build_watch_dial_material(name: str):
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    # Brushed titanium altimeter bezel
+    bsdf.inputs["Base Color"].default_value = (0.26, 0.30, 0.36, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.28
+    bsdf.inputs["Metallic"].default_value = 0.88
     return mat
 
 
@@ -212,44 +257,85 @@ def process_hand(side: str):
     u_axis = arm_dir.cross(ref_up).normalized()
     v_axis = arm_dir.cross(u_axis).normalized()
 
-    # Slim anatomical forearm sleeve + closed elbow cap so no hollow tube is ever visible
+    # Sculpted anatomical forearm sleeve with stitched leather cuff, subtle fabric creases & closed elbow cap
     profile = [
-        (-0.008, wrist_radius * 0.92, wrist_radius * 0.78),
-        (0.006,  wrist_radius * 1.04, wrist_radius * 0.90),
-        (0.022,  wrist_radius * 1.08, wrist_radius * 0.94),
-        (0.055,  wrist_radius * 1.05, wrist_radius * 0.93),
-        (0.140,  wrist_radius * 1.12, wrist_radius * 1.02),
-        (0.240,  wrist_radius * 1.18, wrist_radius * 1.08),
-        (0.320,  wrist_radius * 1.14, wrist_radius * 1.04),
+        (-0.008, wrist_radius * 0.90, wrist_radius * 0.78),
+        (0.004,  wrist_radius * 1.04, wrist_radius * 0.90),
+        (0.020,  wrist_radius * 1.09, wrist_radius * 0.95),
+        (0.032,  wrist_radius * 1.02, wrist_radius * 0.89),
+        (0.056,  wrist_radius * 1.11, wrist_radius * 0.99),
+        (0.095,  wrist_radius * 1.07, wrist_radius * 0.96),
+        (0.145,  wrist_radius * 1.16, wrist_radius * 1.06),
+        (0.205,  wrist_radius * 1.13, wrist_radius * 1.03),
+        (0.265,  wrist_radius * 1.20, wrist_radius * 1.10),
+        (0.335,  wrist_radius * 1.15, wrist_radius * 1.05),
     ]
-    segs = 24
+    segs = 28
     rings = []
-    for dist, rx, ry in profile:
+    for r_i, (dist, rx, ry) in enumerate(profile):
         ring = []
         ring_center = wrist_world + arm_dir * dist
         for s in range(segs):
             ang = (s / segs) * math.tau
-            p = ring_center + u_axis * (math.cos(ang) * rx) + v_axis * (math.sin(ang) * ry)
+            # Subtle organic cloth fold ripples along mid-forearm
+            fold = 1.0 + (0.028 * math.sin(ang * 4.0 + r_i * 1.2) if r_i >= 4 else 0.0)
+            p = ring_center + u_axis * (math.cos(ang) * rx * fold) + v_axis * (math.sin(ang) * ry * fold)
             ring.append(bm.verts.new(p))
         rings.append(ring)
 
     sleeve_mat = build_sleeve_material(f"ExplorerSleeve_{side}")
     cuff_mat = build_cuff_ring_material(f"ExplorerCuff_{side}")
+    watch_mat = build_watch_dial_material(f"ExplorerWatch_{side}")
     sleeve_mesh.materials.append(sleeve_mat)
     sleeve_mesh.materials.append(cuff_mat)
+    sleeve_mesh.materials.append(watch_mat)
 
+    uv_layer = bm.loops.layers.uv.new("UVMap")
     for r_idx in range(len(rings) - 1):
         r0 = rings[r_idx]
         r1 = rings[r_idx + 1]
-        mat_idx = 1 if r_idx in (0, 1) else 0
+        mat_idx = 1 if r_idx in (0, 1, 2) else 0
+        v0 = r_idx / float(len(rings) - 1)
+        v1 = (r_idx + 1) / float(len(rings) - 1)
         for s in range(segs):
             sn = (s + 1) % segs
             f = bm.faces.new((r0[s], r0[sn], r1[sn], r1[s]))
             f.material_index = mat_idx
             f.smooth = True
+            u0 = s / float(segs)
+            u1 = (s + 1) / float(segs)
+            f.loops[0][uv_layer].uv = (u0, v0)
+            f.loops[1][uv_layer].uv = (u1, v0)
+            f.loops[2][uv_layer].uv = (u1, v1)
+            f.loops[3][uv_layer].uv = (u0, v1)
+
+    # Tactile altimeter watch housing on Left wrist cuff (subtle metallic detail!)
+    if side.upper() == "L":
+        watch_c = wrist_world + arm_dir * 0.018 + v_axis * (wrist_radius * 0.96)
+        w_rad = wrist_radius * 0.42
+        w_h = 0.008
+        w_segs = 16
+        w_bot = []
+        w_top = []
+        for s in range(w_segs):
+            a = (s / w_segs) * math.tau
+            off = u_axis * (math.cos(a) * w_rad) + arm_dir * (math.sin(a) * w_rad)
+            w_bot.append(bm.verts.new(watch_c + off - v_axis * 0.003))
+            w_top.append(bm.verts.new(watch_c + off + v_axis * w_h))
+        for s in range(w_segs):
+            sn = (s + 1) % w_segs
+            f = bm.faces.new((w_bot[s], w_bot[sn], w_top[sn], w_top[s]))
+            f.material_index = 2
+            f.smooth = True
+        cap_v = bm.verts.new(watch_c + v_axis * (w_h + 0.002))
+        for s in range(w_segs):
+            sn = (s + 1) % w_segs
+            f = bm.faces.new((w_top[s], w_top[sn], cap_v))
+            f.material_index = 2
+            f.smooth = True
 
     # Solid cap on back end of forearm
-    end_center = bm.verts.new(wrist_world + arm_dir * 0.325)
+    end_center = bm.verts.new(wrist_world + arm_dir * 0.340)
     last_r = rings[-1]
     for s in range(segs):
         sn = (s + 1) % segs

@@ -36,28 +36,27 @@ func _build_ui() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(title)
 
-	var sub := UITheme.make_label("可随时返回观景舱、切换气候或调整舒适度", 14, Color(0.72, 0.85, 0.95))
+	var sub := UITheme.make_label("可随时返回崖顶要塞、切换晴昼/金暮/星海或调整舒适度", 14, Color(0.72, 0.85, 0.95))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(sub)
 
 	vb.add_child(HSeparator.new())
-	vb.add_child(UITheme.make_label("当前世界气候变体", 14, Color(0.55, 0.88, 1.0)))
+	vb.add_child(UITheme.make_label("海湾天气与时段", 14, Color(0.55, 0.88, 1.0)))
 	_weather_row = HBoxContainer.new()
 	_weather_row.add_theme_constant_override("separation", 8)
 	vb.add_child(_weather_row)
 
-	vb.add_child(UITheme.make_label("虚拟航线尺度", 14, Color(0.55, 0.88, 1.0)))
 	_route_row = HBoxContainer.new()
 	_route_row.add_theme_constant_override("separation", 8)
+	_route_row.visible = false
 	vb.add_child(_route_row)
 
 	vb.add_child(HSeparator.new())
 
 	_add_btn(vb, "继续漫游", true, func(): GameManager.set_paused(false))
-	_add_btn(vb, "立即返回观景舱", false, func(): GameManager.return_to_observation_deck())
-	_add_btn(vb, "前往下一世界", false, func(): GameManager.travel_to_next_world())
+	_add_btn(vb, "立即返回崖顶要塞", false, func(): GameManager.return_to_observation_deck())
 	_add_btn(vb, "舒适度与画质设置", false, func(): open_settings_requested.emit())
-	_add_btn(vb, "返回世界图册主界面", false, func(): GameManager.return_to_menu())
+	_add_btn(vb, "返回主界面", false, func(): GameManager.return_to_menu())
 
 func _add_btn(parent: VBoxContainer, txt: String, accent: bool, cb: Callable) -> void:
 	var b := Button.new()

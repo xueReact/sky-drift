@@ -72,9 +72,11 @@ func _on_session_state_changed(state: int) -> void:
 
 func _on_world_loaded(_world_id: String) -> void:
 	var w := GameManager.current_world_node
-	if w and w is WorldBase:
-		w.hud_message.connect(hud.show_message)
-		w.state_updated.connect(hud.update_flight_state)
+	if w:
+		if w.has_signal("hud_message"):
+			w.hud_message.connect(hud.show_message)
+		if w.has_signal("state_updated"):
+			w.state_updated.connect(hud.update_flight_state)
 
 func _on_pause_toggled(paused: bool) -> void:
 	pause_menu.visible = paused

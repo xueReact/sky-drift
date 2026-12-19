@@ -137,6 +137,7 @@ func _build_ui() -> void:
 	pills_row.add_child(_weather_row)
 
 	var vsep := VSeparator.new()
+	vsep.name = "PillsSeparator"
 	pills_row.add_child(vsep)
 
 	_route_row = HBoxContainer.new()
@@ -169,6 +170,11 @@ func _refresh_comfort_btn() -> void:
 func _build_world_cards() -> void:
 	for c in _cards_row.get_children():
 		c.queue_free()
+
+	# Single-flagship showcase mode: keep full-bleed 3D cove photography unobstructed!
+	_cards_row.visible = (WorldRegistry.worlds.size() > 1)
+	if not _cards_row.visible:
+		return
 
 	for cfg in WorldRegistry.worlds:
 		var wid := str(cfg["id"])
@@ -242,15 +248,16 @@ func _select_world(world_id: String) -> void:
 func _load_preview_tex(res_path: String) -> Texture2D:
 	if res_path == "":
 		return null
-	if ResourceLoader.exists(res_path):
-		var res = load(res_path)
-		if res is Texture2D:
-			return res
+	# Prefer direct disk read first so freshly captured hero artwork never renders a stale .import cache!
 	var abs_p := ProjectSettings.globalize_path(res_path)
 	if FileAccess.file_exists(abs_p):
 		var img := Image.load_from_file(abs_p)
 		if img:
 			return ImageTexture.create_from_image(img)
+	if ResourceLoader.exists(res_path):
+		var res = load(res_path)
+		if res is Texture2D:
+			return res
 	return null
 
 func _refresh_option_pills(cfg: Dictionary) -> void:
@@ -271,8 +278,13 @@ func _refresh_option_pills(cfg: Dictionary) -> void:
 		)
 		_weather_row.add_child(b)
 
+	var routes: Array = cfg.get("route_profiles", [])
+	_route_row.visible = (routes.size() > 1)
+	var sep := _route_row.get_parent().get_node_or_null("PillsSeparator")
+	if sep:
+		sep.visible = _route_row.visible
 	var route_labels := {"near_view": "低空", "cloud_pass": "高空", "distant_tour": "云巅"}
-	for r in cfg.get("route_profiles", []):
+	for r in routes:
 		var rid := str(r)
 		var b := Button.new()
 		b.text = str(route_labels.get(rid, rid))

@@ -133,13 +133,17 @@ func show_message(title: String, _subtitle: String = "", duration: float = 2.0) 
 
 func update_flight_state(state: int, label: String, progress: float, speed_mult: float, paraglider_open: bool, intensity: float) -> void:
 	_progress_bar.value = progress
-	_progress_bar.visible = (not GameManager.is_photo_mode) and state in [FlightController.State.CRUISING, FlightController.State.DECELERATING]
-	_status_lbl.text = "%s · %.1f×" % [label, speed_mult]
+	var is_air := state in [MotionSystem.State.FREEFALL, MotionSystem.State.PARAGLIDER, MotionSystem.State.WATER_ENTRY_CUSHION]
+	_progress_bar.visible = (not GameManager.is_photo_mode) and is_air
+	if state in [MotionSystem.State.UNDERWATER_SWIM, MotionSystem.State.SURFACE_FLOAT]:
+		_status_lbl.text = label
+	else:
+		_status_lbl.text = "%s · %.1f×" % [label, speed_mult]
 
 	var comfort := bool(SettingsManager.get_setting("comfort_mode", false)) or bool(SettingsManager.get_setting("reduce_particles", false))
 	var target_wind := 0.0
-	if not comfort and state in [FlightController.State.CRUISING, FlightController.State.DEPARTING]:
-		target_wind = clampf((intensity - 0.25) * (0.45 if paraglider_open else 1.25), 0.0, 1.0)
+	if not comfort and state in [MotionSystem.State.FREEFALL, MotionSystem.State.PARAGLIDER, MotionSystem.State.EDGE_LEAP]:
+		target_wind = clampf((intensity - 0.25) * (0.42 if paraglider_open else 1.22), 0.0, 1.0)
 	_smooth_wind_fx = lerpf(_smooth_wind_fx, target_wind, 0.14)
 	if _wind_mat:
 		_wind_mat.set_shader_parameter("intensity", _smooth_wind_fx)
@@ -149,12 +153,15 @@ func update_flight_state(state: int, label: String, progress: float, speed_mult:
 		return
 
 	match state:
-		FlightController.State.IDLE_OBSERVE:
+		MotionSystem.State.CLIFF_WALK:
 			_center_prompt.visible = true
-			_center_prompt_lbl.text = "[F / 前行]  跃入云端"
-		FlightController.State.COMPLETED:
+			_center_prompt_lbl.text = "[W / F]  跃出崖顶木台"
+		MotionSystem.State.UNDERWATER_SWIM:
 			_center_prompt.visible = true
-			_center_prompt_lbl.text = "[R] 再次跃下  ·  [F] 下一世界"
+			_center_prompt_lbl.text = "[Space] 上浮  ·  [Ctrl] 下潜  ·  [R] 返回崖顶"
+		MotionSystem.State.SURFACE_FLOAT:
+			_center_prompt.visible = true
+			_center_prompt_lbl.text = "[Ctrl] 潜入水下  ·  [R] 返回崖顶"
 		_:
 			_center_prompt.visible = false
 
