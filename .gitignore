@@ -19,5 +19,7 @@ assets/imported/valley/
 assets/imported/hands/xr_tools/
 assets/imported/hands/webxr/
 assets/imported/shared/hdris/
-assets/imported/shared/*_terrain.glb
-assets/imported/shared/floating_isle_monolith.glb
+assets/imported/shared/*_terrain*
+assets/imported/shared/floating_isle_monolith*
+assets/imported/**/*.import
+tests/*.uid
